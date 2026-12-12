@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import cat1 from "../assets/speaker1.jpg";
 import cat2 from "../assets/laptop2.webp";
@@ -7,73 +7,42 @@ import cat4 from "../assets/earbuds3.webp";
 import cat5 from "../assets/cat5.jpg";
 import cat6 from "../assets/mouse1.webp";
 import cat7 from "../assets/usb1.jpeg";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { Button, SectionHeading } from "./ui";
 
 const Category = () => {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    AOS.init({
-      offset: 100,
-      duration: 500,
-      easing: "ease-in-out",
-    });
-    AOS.refresh();
-  }, []);
 
   const categories = [
     { img: cat1, name: "Speakers" },
     { img: cat2, name: "Laptops" },
     { img: cat3, name: "Watches" },
     { img: cat4, name: "Earbuds" },
-    { img: cat5, name: "Cameras" },
+    { img: cat5, name: "Cameras", value: "Camera" },
     { img: cat6, name: "Mouse" },
     { img: cat7, name: "USB" },
   ];
 
   return (
-    <div
-      id="category"
-      className="w-full bg-gray-100 lg:px-20 px-5 pt-32 pb-20 flex lg:flex-row flex-col justify-center items-center gap-20"
-    >
-      <div
-        data-aos="zoom-in"
-        data-aos-delay="50"
-        className="lg:w-[15%] w-full flex flex-col justify-center items-center lg:items-start gap-5"
-      >
-        <h1 className="text-[#502ec3] text-xl font-semibold text-center lg:text-left">
-          Favorite Items
-        </h1>
-        <h1 className="text-black font-semibold text-3xl lg:text-[42px] leading-[50px] text-center lg:text-left">
-          Popular Category
-        </h1>
-        <button
-          className="bg-[#502ec3] hover:bg-[#f5e60d] text-white hover:text-black px-8 py-3 rounded-lg font-semibold mt-12"
-          onClick={() => navigate("/products")}
-        >
-          VIEW ALL
-        </button>
-      </div>
+    <div id="category" className="section container-page">
+      <SectionHeading eyebrow="Favorite Items" title="Popular Category" />
 
-      <div className="lg:w-[85%] w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 justify-center items-start gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6">
         {categories.map((cat, index) => (
           <div
             key={index}
-            data-aos="zoom-in"
-            data-aos-delay={100 * (index + 1)}
-            className="flex flex-col justify-center items-center gap-4"
+            onClick={() => navigate(`/products?category=${cat.value || cat.name}`)}
+            className="group flex flex-col items-center gap-3 cursor-pointer"
           >
-            <img
-              src={cat.img}
-              alt={cat.name}
-              className="rounded-full w-[150px] h-[150px] object-cover cursor-pointer transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:scale-105 hover:shadow-lg"
-            />
-            <h1 className="text-black text-xl font-semibold hover:text-[#502ec3] cursor-pointer">
-              {cat.name}
-            </h1>
+            <div className="card w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden transition-shadow group-hover:shadow-lg">
+              <img src={cat.img} alt={cat.name} className="w-full h-full object-cover" />
+            </div>
+            <h3 className="title-card group-hover:text-primary">{cat.name}</h3>
           </div>
         ))}
+      </div>
+
+      <div className="flex justify-center mt-8">
+        <Button variant="outline" onClick={() => navigate("/products")}>View all</Button>
       </div>
     </div>
   );

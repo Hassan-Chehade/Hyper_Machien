@@ -1,16 +1,9 @@
-import React, { useEffect } from "react";
+import React from "react";
 import banner1 from "../assets/banner1.jpg";
 import banner2 from "../assets/banner2.jpg";
 import banner3 from "../assets/banner3.jpg";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 const Types = () => {
-  useEffect(() => {
-    AOS.init({ offset: 100, duration: 500, easing: "ease-in-out" });
-    AOS.refresh();
-  }, []);
-
   const banners = [
     { img: banner1, discount: "60% Off", title: "Wireless Devices", delay: 100 },
     { img: banner2, discount: "40% Off", title: "EarBuds", delay: 200 },
@@ -18,26 +11,23 @@ const Types = () => {
   ];
 
   return (
-    <div id='Types' className="w-full lg:px-20 px-5 py-20 grid lg:grid-cols-3 grid-cols-1 justify-center items-center gap-10">
+    <div id="Types" className="section container-page grid md:grid-cols-3 gap-6">
       {banners.map((item, index) => (
         <div
           key={index}
-          data-aos="zoom-in"
-          data-aos-delay={item.delay}
-          className="flex flex-col justify-center items-end gap-6 bg-cover bg-center p-10 rounded-lg h-[350px] hover:-translate-y-2 transition-all duration-300"
+          className="flex flex-col justify-center items-end gap-4 bg-cover bg-center p-6 lg:p-8 rounded-card h-[260px] lg:h-[320px] transition-shadow hover:shadow-lg"
           style={{ backgroundImage: `url(${item.img})` }}
         >
-          <h1 className="text-[#f5e60d] border rounded-lg border-[#f5e60d] px-6 py-2 text-lg">
+          <p className="text-accent text-sm font-semibold border border-accent rounded-control px-3 py-1">
             {item.discount}
-          </h1>
-          <h1 className="text-4xl text-end text-white font-semibold">
+          </p>
+          <h2 className="title-page text-end text-white">
             {item.title.split(" ").map((word, i) => (
               <React.Fragment key={i}>
                 {word} <br />
               </React.Fragment>
             ))}
-          </h1>
-         
+          </h2>
         </div>
       ))}
     </div>

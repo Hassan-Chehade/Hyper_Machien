@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import bg from "../assets/bg2.avif";
+import { Button, Card, Field } from "../components/ui";
 
 const Register = () => {
   const [username, setUsername] = useState("");
@@ -32,63 +32,51 @@ const Register = () => {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center bg-cover bg-center"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white/90 backdrop-blur-md p-8 rounded-lg shadow-lg w-full max-w-sm"
-      >
-        <h2 className="text-2xl font-bold mb-4 text-center">Register</h2>
+    <div className="page min-h-screen flex justify-center items-center">
+      <Card className="w-full max-w-sm p-6 md:p-8">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <h1 className="title-page text-center">Register</h1>
 
-        {error && <p className="text-red-500 mb-3 text-center">{error}</p>}
+          {error && <p className="text-sm text-danger text-center">{error}</p>}
 
-        <input
-          type="text"
-          placeholder="Username"
-          className="w-full mb-3 px-3 py-2 border rounded"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          required
-        />
+          <Field
+            label="Username"
+            type="text"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
+          <Field
+            label="Email"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <Field
+            label="Password"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-        <input
-          type="email"
-          placeholder="Email"
-          className="w-full mb-3 px-3 py-2 border rounded"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+          <Button type="submit" className="w-full">
+            Create Account
+          </Button>
 
-        <input
-          type="password"
-          placeholder="Password"
-          className="w-full mb-4 px-3 py-2 border rounded"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-
-        <button
-          type="submit"
-          className="w-full bg-[#502ec3] text-white py-2 rounded hover:bg-yellow-400 hover:text-black transition"
-        >
-          Create Account
-        </button>
-
-        {/* 🔗 Login Link */}
-        <p className="text-center mt-4 text-sm">
-          Already have an account?{" "}
-          <Link
-            to="/login"
-            className="text-[#502ec3] font-semibold hover:underline"
-          >
-            Login here
-          </Link>
-        </p>
-      </form>
+          {/* Login Link */}
+          <p className="text-center text-sm text-muted">
+            Already have an account?{" "}
+            <Link to="/login" className="text-primary font-semibold hover:underline">
+              Login here
+            </Link>
+          </p>
+        </form>
+      </Card>
     </div>
   );
 };

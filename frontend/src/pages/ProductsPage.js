@@ -1,54 +1,53 @@
-import React, { useEffect, useState } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import axios from "axios";
+import { Button, ProductCard } from "../components/ui";
+import { useToast } from "../components/Toast";
+import { useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
+import { useAuth } from "../components/AuthContext";
 import { useCart } from "../components/CartContext";
+import BackButton from "../components/BackButton";
 
 const ProductSection = ({ title, products }) => {
   const { addToCart } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const toast = useToast();
+
+  const handleAdd = (item) => {
+    if (!user) return navigate("/login");
+    addToCart(item);
+    toast(`${item.name} added to cart`);
+  };
 
   return (
-    <div className="w-full lg:px-20 px-5 py-16 bg-gray-100 flex flex-col gap-8">
-      <h2 className="text-3xl font-semibold text-[#502ec3]">{title}</h2>
+    <section className="mb-12">
+      <h2 className="title-page mb-6">{title}</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {products.map((item, index) => (
-          <div
-            key={index}
-            data-aos="zoom-in"
-            className="relative bg-white p-4 rounded-lg shadow hover:shadow-lg transition-shadow flex flex-col justify-start items-center gap-3"
-          >
-            <div className="w-full h-[250px] flex justify-center items-center">
-              <img
-                src={`http://localhost:5000${item.img}`}
-                alt={item.name}
-                className="object-contain w-full h-full rounded-md"
-              />
-            </div>
-
-            <h3 className="text-lg text-gray-400 font-semibold">{item.category}</h3>
-            <h2 className="text-xl font-semibold">{item.name}</h2>
-            <h3 className="text-lg text-[#502ec3] font-semibold">{item.price}$</h3>
-
-            <button
-              onClick={() => addToCart(item)}
-              className="mt-3 w-full bg-[#502ec3] hover:bg-yellow-400 text-white hover:text-black px-4 py-2 rounded-lg font-semibold transition-colors"
-            >
+          <ProductCard key={index} product={item}>
+            <Button className="w-full" onClick={() => handleAdd(item)}>
               Add to Cart
-            </button>
-          </div>
+            </Button>
+          </ProductCard>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
 const ProductsPage = () => {
   const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+  const [params] = useSearchParams();
+  const selected = params.get("category");
+  const navigationType = useNavigationType();
+
+  // A category opens at the top. Going back to it keeps the old position.
+  useLayoutEffect(() => {
+    if (selected && navigationType !== "POP") window.scrollTo(0, 0);
+  }, [selected, navigationType]);
 
   useEffect(() => {
-    AOS.init({ offset: 100, duration: 500, easing: "ease-in-out" });
-    AOS.refresh();
     fetchProducts();
   }, []);
 
@@ -56,16 +55,22 @@ const ProductsPage = () => {
     try {
       const res = await axios.get("http://localhost:5000/api/products");
       setProducts(res.data);
-
-      const uniqueCategories = [...new Set(res.data.map((p) => p.category))];
-      setCategories(uniqueCategories);
+      setLoaded(true);
     } catch (err) {
       console.error("Failed to fetch products:", err);
     }
   };
 
+  const categories = [...new Set(products.map((p) => p.category))].filter(
+    (c) => !selected || c === selected
+  );
+
   return (
-    <div className="pt-32">
+    <div className="page">
+      {selected && <BackButton className="mb-4" />}
+      {loaded && categories.length === 0 && (
+        <p className="text-center py-10 text-muted">No products in this category yet.</p>
+      )}
       {categories.map((cat) => (
         <ProductSection
           key={cat}

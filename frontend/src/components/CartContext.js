@@ -3,26 +3,24 @@ import { useAuth } from "./AuthContext";
 
 const CartContext = createContext();
 
+const readCart = (key) => JSON.parse((key && localStorage.getItem(key)) || "[]");
+
 export const CartProvider = ({ children }) => {
   const { user } = useAuth(); // Get current user
-  const [cart, setCart] = useState([]);
+  const key = user ? `cart_${user.username}` : null; // one cart per user
+  const [cart, setStored] = useState(() => readCart(key));
 
-  // Use localStorage to persist per user
   useEffect(() => {
-    if (user) {
-      const savedCart = localStorage.getItem(`cart_${user.username}`);
-      setCart(savedCart ? JSON.parse(savedCart) : []);
-    } else {
-      setCart([]);
-    }
-  }, [user]);
+    setStored(readCart(key));
+  }, [key]);
 
-  // Update localStorage whenever cart changes
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem(`cart_${user.username}`, JSON.stringify(cart));
-    }
-  }, [cart, user]);
+  // Save on every change made by the user
+  const setCart = (change) =>
+    setStored((prev) => {
+      const next = change(prev);
+      if (key) localStorage.setItem(key, JSON.stringify(next));
+      return next;
+    });
 
   const addToCart = (product) => {
     setCart((prev) => {
@@ -49,7 +47,7 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  const clearCart = () => setCart([]);
+  const clearCart = () => setCart(() => []);
 
   return (
     <CartContext.Provider

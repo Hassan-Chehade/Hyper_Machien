@@ -1,6 +1,5 @@
 const express = require("express");
 const cors = require("cors");
-const multer = require("multer");
 const path = require("path");
 const db = require("./db"); // MySQL connection
 
@@ -13,7 +12,12 @@ app.use(cors()); // allows all origins; adjust if needed
 app.use(express.json());
 
 // Serve uploaded files
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"), {
+    setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff"),
+  })
+);
 
 /* =========================
    ROUTES
@@ -21,15 +25,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api/users", require("./routes/users")); // login & register
 app.use("/api/admin", require("./routes/admin"));
 app.use("/api/hero", require("./routes/hero"));
-
-/* =========================
-   MULTER CONFIG (file uploads)
-========================= */
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, "uploads/"),
-  filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname)),
-});
-const upload = multer({ storage });
+app.use("/api/orders", require("./routes/orders"));
 
 /* =========================
    PRODUCTS ROUTE
@@ -42,6 +38,13 @@ app.get("/api/products", (req, res) => {
     }
     res.json(result);
   });
+});
+
+// Upload errors come back as JSON
+app.use((err, req, res, next) => {
+  const status = err.status || (err.name === "MulterError" ? 400 : 500);
+  if (status === 500) console.error(err);
+  res.status(status).json({ success: false, message: status === 500 ? "Server error" : err.message });
 });
 
 /* =========================

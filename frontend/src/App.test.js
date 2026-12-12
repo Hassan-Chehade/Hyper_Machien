@@ -1,8 +1,13 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+jest.mock("axios", () => ({
+  get: () => Promise.resolve({ data: [] }),
+  post: jest.fn(),
+  interceptors: { request: { use: jest.fn() } },
+}));
+
+test("renders the home page", async () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(await screen.findByText(/popular category/i)).toBeInTheDocument();
 });

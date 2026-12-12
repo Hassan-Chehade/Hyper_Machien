@@ -1,18 +1,12 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { FaStar, FaQuoteLeft } from "react-icons/fa";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { FiStar, FiMessageCircle } from "react-icons/fi";
+import { Card, SectionHeading } from "./ui";
 import { reviewdata } from "../export";
 
 const Reviews = () => {
-  useEffect(() => {
-    AOS.init({ offset: 100, duration: 500, easing: "ease-in-out" });
-    AOS.refresh();
-  }, []);
-
   const settings = {
     dots: true,
     infinite: true,
@@ -30,42 +24,29 @@ const Reviews = () => {
   };
 
   return (
-    <div
-      id="Reviews"
-      className="w-full lg:px-20 px-5 py-[80px] bg-gray-100 flex flex-col items-center gap-4"
-    >
-      <h1 className="text-[#502ec3] text-xl font-semibold capitalize">
-        1300+ Customer Reviews
-      </h1>
+    <div id="Reviews" className="section container-page">
+      <SectionHeading eyebrow="1300+ Customer Reviews" title="Our Customers Love Us" />
 
-      <h1 className="text-black font-semibold text-[42px] leading-[50px] text-center capitalize">
-        Our Customers Love Us
-      </h1>
-
-      <div className="w-full mt-10">
+      <div className="w-full">
         <Slider {...settings}>
           {reviewdata.map((item, index) => (
-            <div key={index} className="w-full flex justify-center">
-              <div className="flex flex-col justify-center items-center gap-4 lg:p-10 p-3 bg-white rounded-2xl shadow-md">
-                <FaQuoteLeft className="text-[#502ec3] text-3xl" />
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  className="w-20 h-20 rounded-full border-4 border-[#502ec3]"
-                />
-                <p className="text-gray-600 text-center italic">
-                  "{item.text}"
-                </p>
-                <div className="flex text-[#502ec3]">
+            <div key={index} className="px-2 pb-2">
+              <Card className="flex flex-col items-center gap-3 p-6 text-center">
+                <FiMessageCircle className="text-primary text-2xl" />
+                <img src={item.img} alt={item.name} className="w-16 h-16 rounded-full object-cover" />
+                <p className="text-muted">"{item.text}"</p>
+                <div className="flex gap-1 text-primary">
                   {Array(item.rating)
                     .fill()
                     .map((_, i) => (
-                      <FaStar key={i} />
+                      <FiStar key={i} className="fill-current" />
                     ))}
                 </div>
-                <h4 className="font-semibold text-gray-800">{item.name}</h4>
-                <p className="text-gray-500 text-sm">{item.post}</p>
-              </div>
+                <div>
+                  <h3 className="font-semibold">{item.name}</h3>
+                  <p className="text-sm text-muted">{item.post}</p>
+                </div>
+              </Card>
             </div>
           ))}
         </Slider>

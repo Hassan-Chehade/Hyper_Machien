@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../components/AuthContext";
-import bg from "../assets/bg2.avif";
+import { Button, Card, Field } from "../components/ui";
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -31,55 +31,44 @@ const Login = () => {
   };
 
   return (
-    <div
-      className="min-h-screen flex justify-center items-center bg-cover bg-center"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white/90 p-8 rounded-lg shadow-lg w-full max-w-sm"
-      >
-        <h2 className="text-2xl font-bold mb-4 text-center">Login</h2>
+    <div className="page min-h-screen flex justify-center items-center">
+      <Card className="w-full max-w-sm p-6 md:p-8">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <h1 className="title-page text-center">Login</h1>
 
-        {error && <p className="text-red-500 mb-3 text-center">{error}</p>}
+          {error && <p className="text-sm text-danger text-center">{error}</p>}
 
-        <input
-          type="text"
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          className="w-full mb-3 px-3 py-2 border rounded"
-          autoComplete="username"
-          required
-        />
+          <Field
+            label="Username"
+            type="text"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            autoComplete="username"
+            required
+          />
+          <Field
+            label="Password"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full mb-4 px-3 py-2 border rounded"
-          autoComplete="current-password"
-          required
-        />
+          <Button type="submit" className="w-full">
+            Login
+          </Button>
 
-        <button
-          type="submit"
-          className="w-full bg-[#502ec3] text-white py-2 rounded hover:bg-yellow-400 hover:text-black transition"
-        >
-          Login
-        </button>
-
-        <p className="text-center mt-4 text-sm">
-          Don’t have an account?{" "}
-          <Link
-            to="/register"
-            className="text-[#502ec3] font-semibold hover:underline"
-          >
-            Register here
-          </Link>
-        </p>
-      </form>
+          <p className="text-center text-sm text-muted">
+            Don’t have an account?{" "}
+            <Link to="/register" className="text-primary font-semibold hover:underline">
+              Register here
+            </Link>
+          </p>
+        </form>
+      </Card>
     </div>
   );
 };

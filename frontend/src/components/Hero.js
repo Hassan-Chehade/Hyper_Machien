@@ -32,22 +32,24 @@ const Hero = () => {
   // Show message if no slides
   if (slides.length === 0) {
     return (
-      <div className="w-full h-[600px] bg-gray-200 flex items-center justify-center">
-        <p className="text-2xl">No hero images found. Check console for data.</p>
+      <div id="hero" className="w-full h-[480px] md:h-[640px] pt-16 bg-line flex items-center justify-center px-5 text-center">
+        <p className="title-sub">No hero images found. Check console for data.</p>
       </div>
     );
   }
 
   return (
-    <div className="hero-slider">
+    <div id="hero" className="hero-slider">
       <Slider {...settings}>
         {slides.map((slide, index) => (
           <div key={index}>
             <div 
-              className="w-full h-[600px] lg:h-[750px] bg-cover bg-center flex flex-col justify-center items-start px-5 lg:px-20 gap-5"
+              className="w-full h-[480px] md:h-[640px] bg-cover bg-[position:75%_center] md:bg-center flex items-center"
               style={{ backgroundImage: `url(http://localhost:5000${slide.img})` }}
             >
-              <h1 className="text-white text-4xl lg:text-6xl font-bold">SALES 50%</h1>
+              <div className="container-page">
+                <h1 className="title-hero text-white">SALES 50%</h1>
+              </div>
             </div>
           </div>
         ))}

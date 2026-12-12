@@ -1,3 +1,119 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+}
+
+/* The design system: every screen is built from these */
+@layer components {
+  /* Layout */
+  .container-page {
+    @apply w-full max-w-[1200px] mx-auto px-5 lg:px-8;
+  }
+  .section {
+    @apply py-10 md:py-16;
+  }
+  .page {
+    @apply container-page pt-24 pb-16;
+  }
+
+  /* Type scale */
+  .title-hero {
+    @apply text-[32px] leading-10 md:text-5xl md:leading-[56px] font-bold;
+  }
+  .title-page {
+    @apply text-[26px] leading-8 md:text-[32px] md:leading-10 font-bold;
+  }
+  .title-sub {
+    @apply text-xl md:text-2xl font-semibold;
+  }
+  .title-card {
+    @apply text-lg font-semibold;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-control text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-sm {
+    @apply h-9 px-3;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover;
+  }
+  .btn-outline {
+    @apply border border-primary text-primary hover:bg-primary hover:text-white;
+  }
+  .btn-danger {
+    @apply border border-danger text-danger hover:bg-danger hover:text-white;
+  }
+
+  /* Forms */
+  .label {
+    @apply block mb-1 text-sm font-medium text-ink;
+  }
+  .input {
+    @apply block w-full h-11 px-3 rounded-control border border-line bg-surface text-base text-ink placeholder:text-muted/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30;
+  }
+  textarea.input {
+    @apply h-auto py-2;
+  }
+  input[type="file"].input {
+    @apply py-1.5 text-sm text-muted file:mr-3 file:h-7 file:px-3 file:border-0 file:rounded-md file:bg-primary-soft file:text-primary file:font-semibold file:cursor-pointer;
+  }
+  .input-sm {
+    @apply h-9 px-2 text-sm;
+  }
+
+  /* Cards and tables */
+  .card {
+    @apply bg-surface border border-line rounded-card;
+  }
+  .table-wrap {
+    @apply bg-surface border border-line rounded-card overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full text-left text-sm;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted border-b border-line whitespace-nowrap;
+  }
+  .data-table td {
+    @apply px-4 py-3 border-b border-line align-middle;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* On phones each row becomes a block, so no column is off screen */
+  @media (max-width: 639px) {
+    .data-table-stack,
+    .data-table-stack tbody,
+    .data-table-stack tr {
+      @apply block;
+    }
+    .data-table-stack thead {
+      @apply hidden;
+    }
+    .data-table-stack tr {
+      @apply py-2 border-b border-line last:border-b-0;
+    }
+    .data-table-stack td {
+      @apply flex items-center justify-between gap-4 py-1.5 border-b-0;
+    }
+    .data-table-stack td[data-label]::before {
+      content: attr(data-label);
+      @apply text-xs font-semibold uppercase tracking-wide text-muted;
+    }
+  }
+}
+
+/* Carousel dots in the brand colour */
+.slick-dots li button:before,
+.slick-dots li.slick-active button:before {
+  color: theme("colors.primary.DEFAULT");
+}

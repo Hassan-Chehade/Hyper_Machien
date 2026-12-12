@@ -57,7 +57,7 @@ function LoginForm() {
 
         <button
           type="submit"
-          className="w-full bg-[#502ec3] hover:bg-[#f5e60d] text-white font-semibold py-2 px-4 rounded-lg transition-colors mb-3"
+          className="w-full bg-[#502ec3] hover:bg-[#f5e60d] hover:text-black text-white font-semibold py-2 px-4 rounded-lg transition-colors mb-3"
         >
           Login
         </button>

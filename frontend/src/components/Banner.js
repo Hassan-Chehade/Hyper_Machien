@@ -1,28 +1,15 @@
-import React, { useEffect } from "react";
+import React from "react";
 import deal from "../assets/deal-bg.jpg";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 const Banner = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 100,
-      duration: 500,
-      easing: "ease-in-out",
-    });
-    AOS.refresh();
-  }, []);
-
   return (
-    <div className="w-full lg:px-20 px-5 py-20">
+    <div className="section container-page">
       <div
-        data-aos="zoom-in"
-        data-aos-delay="100"
-        className="w-full h-[300px] rounded-lg bg-cover bg-center flex flex-col justify-center items-center gap-3"
+        className="w-full h-[240px] md:h-[300px] rounded-card bg-cover bg-center flex flex-col justify-center items-center gap-2 px-5 text-center"
         style={{ backgroundImage: `url(${deal})` }}
       >
-        <h1 className="text-[#f5e60d] text-xl font-semibold">EveryDay Shopping</h1>
-        <h1 className="text-white text-3xl font-bold">Deal of the Day</h1>
+        <p className="text-accent text-sm font-semibold uppercase tracking-wide">EveryDay Shopping</p>
+        <h2 className="title-page text-white">Deal of the Day</h2>
       </div>
     </div>
   );

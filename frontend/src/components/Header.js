@@ -1,15 +1,14 @@
 import React, { useState } from "react";
 import { Link as RouterLink, useNavigate, useLocation } from "react-router-dom";
-import { FaBars, FaTimes, FaShoppingCart } from "react-icons/fa";
+import { FiMenu, FiX, FiShoppingCart } from "react-icons/fi";
+import { Button } from "./ui";
 import { useAuth } from "./AuthContext";
 import { useCart } from "./CartContext"; // import cart context
 
 import logo from "../assets/logoo.png";
-import yellowLogo from "../assets/yellow.png";
 
 const Header = () => {
   const [navOpen, setNavOpen] = useState(false);
-  const [hovered, setHovered] = useState(false);
 
   const { user, logout } = useAuth();
   const { cart } = useCart(); // get cart
@@ -45,140 +44,118 @@ const Header = () => {
     setNavOpen(false);
   };
 
+  // Highlights the page you are on
+  const current = { Home: "/", Products: "/products" };
+  const linkClass = (active) =>
+    `text-sm font-medium transition-colors hover:text-primary ${active ? "text-primary" : "text-muted"}`;
+  const mobileClass = (active) => `block w-full py-3 text-left ${linkClass(active)}`;
+
   return (
-    <header className="fixed w-full top-0 left-0 z-50 bg-white shadow-md">
-      <div className="container mx-auto flex justify-between items-center py-4 px-5 lg:px-20">
+    <header className="fixed w-full top-0 left-0 z-50 bg-surface border-b border-line">
+      <div className="container-page flex justify-between items-center h-16">
         {/* Logo */}
-        <div
-          className="flex items-center gap-2 cursor-pointer"
-          onClick={() => handleNavClick("hero")}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-        >
-          <img src={hovered ? yellowLogo : logo} alt="Logo" className="w-10 h-10" />
-          <span
-            className={`text-2xl font-bold underline italic ${
-              hovered ? "text-[#f5e60d]" : "text-[#502ec3]"
-            }`}
-          >
-            Hyper Machines
-          </span>
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => handleNavClick("hero")}>
+          <img src={logo} alt="Logo" className="w-9 h-9" />
+          <span className="text-lg md:text-xl font-bold">Hyper Machines</span>
         </div>
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex gap-6 items-center">
-          {navLinks.map((item, i) => (
+          {navLinks.map((item) => (
             <button
-              key={i}
+              key={item.name}
               onClick={() => handleNavClick(item.link)}
-              className="bg-[#502ec3] text-white px-3 py-2 rounded-lg hover:bg-[#f5e60d] hover:text-black"
+              className={linkClass(location.pathname === current[item.name])}
             >
               {item.name}
             </button>
           ))}
 
           {isAdmin && (
-            <RouterLink
-              to="/admin"
-              className="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-yellow-400"
-            >
+            <RouterLink to="/admin" className={linkClass(location.pathname === "/admin")}>
               Admin Panel
             </RouterLink>
           )}
 
           {/* Cart icon only for users */}
           {user && !isAdmin && (
-            <button
-              onClick={() => navigate("/cart")}
-              className="relative bg-[#502ec3] text-white px-3 py-2 rounded-lg hover:bg-[#f5e60d] hover:text-black flex items-center"
-            >
-              <FaShoppingCart className="mr-2" />
+            <Button size="sm" className="relative" onClick={() => navigate("/cart")}>
+              <FiShoppingCart />
               Cart
               {cart.length > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">
+                <span className="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 flex items-center justify-center rounded-full bg-danger text-white text-xs">
                   {cart.length}
                 </span>
               )}
-            </button>
+            </Button>
           )}
 
           {user ? (
-            <button
-              onClick={handleLogout}
-              className="bg-[#502ec3] text-white px-3 py-2 rounded-lg hover:bg-[#f5e60d]"
-            >
+            <Button variant="outline" size="sm" onClick={handleLogout}>
               Logout ({user.username})
-            </button>
+            </Button>
           ) : (
-            <RouterLink
-              to="/login"
-              className="bg-[#502ec3] text-white px-3 py-2 rounded-lg hover:bg-[#f5e60d]"
-            >
+            <Button as={RouterLink} to="/login" size="sm">
               Login
-            </RouterLink>
+            </Button>
           )}
         </nav>
 
         {/* Mobile Toggle */}
         <div className="lg:hidden">
-          <button onClick={() => setNavOpen(!navOpen)}>
-            {navOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+          <button aria-label="Menu" className="p-2 -mr-2" onClick={() => setNavOpen(!navOpen)}>
+            {navOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {navOpen && (
-        <div className="lg:hidden bg-white w-full py-5 px-5 shadow-md">
-          {navLinks.map((item, i) => (
-            <button
-              key={i}
-              onClick={() => handleNavClick(item.link)}
-              className="block py-3 w-full text-left hover:text-[#502ec3]"
-            >
-              {item.name}
-            </button>
-          ))}
+        <div className="lg:hidden bg-surface border-t border-line">
+          <div className="container-page py-2">
+            {navLinks.map((item) => (
+              <button
+                key={item.name}
+                onClick={() => handleNavClick(item.link)}
+                className={mobileClass(location.pathname === current[item.name])}
+              >
+                {item.name}
+              </button>
+            ))}
 
-          {isAdmin && (
-            <RouterLink
-              to="/admin"
-              onClick={() => setNavOpen(false)}
-              className="block py-3 font-semibold text-red-500"
-            >
-              Admin Panel
-            </RouterLink>
-          )}
+            {isAdmin && (
+              <RouterLink
+                to="/admin"
+                onClick={() => setNavOpen(false)}
+                className={mobileClass(location.pathname === "/admin")}
+              >
+                Admin Panel
+              </RouterLink>
+            )}
 
-          {/* Cart icon for users in mobile menu */}
-          {user && !isAdmin && (
-            <button
-              onClick={() => {
-                navigate("/cart");
-                setNavOpen(false);
-              }}
-              className="block py-3 w-full text-left flex items-center gap-2"
-            >
-              <FaShoppingCart /> Cart ({cart.length})
-            </button>
-          )}
+            {/* Cart icon for users in mobile menu */}
+            {user && !isAdmin && (
+              <button
+                onClick={() => {
+                  navigate("/cart");
+                  setNavOpen(false);
+                }}
+                className={`${mobileClass(location.pathname === "/cart")} flex items-center gap-2`}
+              >
+                <FiShoppingCart /> Cart ({cart.length})
+              </button>
+            )}
 
-          {user ? (
-            <button
-              onClick={handleLogout}
-              className="block py-3 w-full text-left hover:text-[#502ec3]"
-            >
-              Logout ({user.username})
-            </button>
-          ) : (
-            <RouterLink
-              to="/login"
-              onClick={() => setNavOpen(false)}
-              className="block py-3 font-semibold hover:text-[#502ec3]"
-            >
-              Login
-            </RouterLink>
-          )}
+            {user ? (
+              <button onClick={handleLogout} className={mobileClass(false)}>
+                Logout ({user.username})
+              </button>
+            ) : (
+              <RouterLink to="/login" onClick={() => setNavOpen(false)} className={mobileClass(location.pathname === "/login")}>
+                Login
+              </RouterLink>
+            )}
+          </div>
         </div>
       )}
     </header>

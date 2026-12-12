@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const db = require("../db"); // MySQL connection
 const bcrypt = require("bcryptjs");
+const { signToken } = require("../middleware/auth");
 
 /* =========================
    REGISTER USER
@@ -24,6 +25,12 @@ router.post("/register", (req, res) => {
 
     db.query(query, [username, email, hashedPassword], (err, result) => {
       if (err) {
+        if (err.code === "ER_DUP_ENTRY") {
+          return res.status(409).json({
+            success: false,
+            message: "That username or email is already registered",
+          });
+        }
         console.error("REGISTER ERROR:", err);
         return res.status(500).json({
           success: false,
@@ -60,6 +67,7 @@ router.post("/login", (req, res) => {
     if (username === "admin" && password === "admin123") {
       return res.json({
         success: true,
+        token: signToken({ id: 0, role: "admin" }),
         user: {
           id: 0,
           username: "admin",
@@ -70,7 +78,7 @@ router.post("/login", (req, res) => {
     }
 
     // Query DB for normal users
-    const query = "SELECT * FROM users WHERE Username = ?";
+    const query = "SELECT UserID, Username, Email, password AS password FROM users WHERE Username = ?";
 
     db.query(query, [username], (err, results) => {
       if (err) {
@@ -110,6 +118,7 @@ router.post("/login", (req, res) => {
       // Successful login
       res.json({
         success: true,
+        token: signToken({ id: user.UserID, role: "user" }),
         user: {
           id: user.UserID,
           username: user.Username,
